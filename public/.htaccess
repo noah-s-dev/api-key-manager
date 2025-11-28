@@ -1,0 +1,21 @@
+# API Key Manager CMS - Public Directory Configuration
+
+# Enable rewrite engine
+RewriteEngine On
+
+# Use index.php as the directory index
+DirectoryIndex index.php
+
+# Custom error pages
+ErrorDocument 403 error.php?code=403
+ErrorDocument 404 error.php?code=404
+ErrorDocument 500 error.php?code=500
+
+# Route API pretty URLs
+RewriteRule ^api/(.*)$ api.php/$1 [QSA,L]
+
+# Ensure all other requests go through index.php for proper routing
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+

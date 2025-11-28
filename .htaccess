@@ -1,0 +1,23 @@
+# API Key Manager CMS - Root Apache Configuration
+
+# Enable rewrite engine
+RewriteEngine On
+
+# Redirect all requests to the public directory, but allow assets
+RewriteCond %{REQUEST_URI} !^/api-key-manager/public/
+RewriteCond %{REQUEST_URI} !^/api-key-manager/assets/
+RewriteRule ^(.*)$ /api-key-manager/public/$1 [L,R=301]
+
+# Alternative: If you want to serve directly from public without redirect
+# Uncomment the following lines and comment out the redirect above:
+# RewriteCond %{REQUEST_URI} !^/api-key-manager/public/
+# RewriteRule ^(.*)$ /api-key-manager/public/$1 [L]
+
+# Block direct access to sensitive directories
+RewriteRule ^(config|includes|templates|sql|logs)/ - [F]
+
+# Block access to sensitive files
+<FilesMatch "\.(env|log|sql|md|txt|json|lock|htaccess)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
